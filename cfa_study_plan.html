@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFA Level 1 — Study Plan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f9fafb; color: #111; min-height: 100vh; }
+  .container { max-width: 820px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 16px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9ca3af; margin-bottom: 6px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 28px; }
+  .stat-card { background: #fff; border: .5px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; text-align: center; }
+  .stat-val { font-size: 20px; font-weight: 600; line-height: 1.2; }
+  .stat-lbl { font-size: 11px; color: #9ca3af; margin-top: 3px; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 24px; }
+  .tab { padding: 5px 16px; border-radius: 20px; font-size: 13px; border: .5px solid #d1d5db; background: transparent; color: #6b7280; cursor: pointer; transition: all .15s; }
+  .tab.active { background: #111; color: #fff; border-color: #111; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #9ca3af; margin-bottom: 10px; }
+
+  /* Phase bar */
+  .phase-bar { display: flex; height: 40px; border-radius: 6px; overflow: hidden; font-size: 11px; font-weight: 500; margin-bottom: 6px; }
+  .phase-bar div { display: flex; align-items: center; justify-content: center; }
+  .ph1 { flex: 18; background: #eff6ff; color: #1d4ed8; }
+  .ph2 { flex: 3; background: #f0fdf4; color: #15803d; }
+  .ph3 { flex: 3; background: #fffbeb; color: #b45309; }
+  .ph4 { flex: 2; background: #fef2f2; color: #b91c1c; }
+  .phase-dates { display: flex; justify-content: space-between; font-size: 10px; color: #9ca3af; margin-bottom: 24px; padding: 0 1px; }
+
+  /* Tags */
+  .tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; }
+  .tag-blue { background: #eff6ff; color: #1d4ed8; }
+  .tag-red { background: #fef2f2; color: #b91c1c; }
+  .tag-amber { background: #fffbeb; color: #b45309; }
+  .tag-green { background: #f0fdf4; color: #15803d; }
+  .tag-gray { background: #f3f4f6; color: #374151; }
+
+  /* Topic sequence */
+  .topic-pill { font-size: 11px; padding: 5px 10px; border-radius: 6px; display: inline-block; margin: 3px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
+  .topic-card { border: .5px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: border-color .15s; }
+  .topic-card:hover { border-color: #9ca3af; }
+  .topic-card.open { border-color: #6b7280; background: #f9fafb; }
+  .topic-num { font-size: 10px; color: #9ca3af; margin-bottom: 4px; }
+  .topic-name { font-size: 12px; font-weight: 500; line-height: 1.3; margin-bottom: 6px; }
+  .topic-why { font-size: 11px; color: #6b7280; margin-top: 8px; line-height: 1.6; display: none; }
+  .topic-card.open .topic-why { display: block; }
+
+  /* Architecture */
+  .arch-layer { margin-bottom: 8px; }
+  .layer-header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; border: .5px solid #e5e7eb; cursor: pointer; transition: background .15s; }
+  .layer-header:hover { background: #f9fafb; }
+  .layer-header.open { border-radius: 8px 8px 0 0; background: #f9fafb; }
+  .layer-num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+  .layer-title { font-size: 13px; font-weight: 500; flex: 1; }
+  .layer-chevron { font-size: 16px; color: #9ca3af; }
+  .layer-body { padding: 10px 14px 12px 48px; font-size: 12px; color: #6b7280; line-height: 1.7; border: .5px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px; display: none; }
+  .layer-body.open { display: block; }
+
+  .cycle-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-bottom: 20px; }
+  .cycle-step { border: .5px solid #e5e7eb; border-radius: 8px; padding: 8px 12px; font-size: 12px; }
+  .cycle-step strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .cycle-step span { color: #9ca3af; font-size: 11px; }
+  .arrow { color: #d1d5db; font-size: 16px; }
+
+  .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .res-card { border: .5px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; }
+  .res-card strong { display: block; font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+  .res-card span { font-size: 11px; color: #9ca3af; }
+  .res-card.dropped { opacity: .45; }
+  .res-card.dropped strong { text-decoration: line-through; }
+  .res-card span.danger { color: #b91c1c; }
+
+  /* Pace */
+  .pace-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 24px; }
+  .pace-table th { text-align: left; padding: 6px 10px; border-bottom: .5px solid #e5e7eb; font-size: 11px; font-weight: 500; color: #9ca3af; }
+  .pace-table td { padding: 7px 10px; border-bottom: .5px solid #f3f4f6; }
+  .tier-badge { padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 500; display: inline-block; }
+  .tier-bar-wrap { height: 8px; border-radius: 4px; display: inline-block; vertical-align: middle; }
+
+  .days-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; text-align: center; font-size: 11px; margin-bottom: 16px; }
+  .day-card { border-radius: 6px; padding: 8px 4px; }
+  .day-name { font-weight: 500; margin-bottom: 2px; }
+
+  /* Flashcard */
+  .fc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .fc-card { border: .5px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+  .fc-card h4 { font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+  .fc-card p { font-size: 12px; color: #6b7280; line-height: 1.6; }
+
+  .sr-cadence { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+  .sr-step { border: .5px solid #e5e7eb; border-radius: 8px; padding: 8px 12px; flex: 1; min-width: 110px; }
+  .sr-step strong { display: block; font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+  .sr-step span { font-size: 11px; color: #9ca3af; }
+
+  .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 20px; }
+  .matrix-cell { padding: 8px 12px; border-radius: 8px; }
+  .matrix-cell strong { display: block; font-size: 11px; font-weight: 500; }
+  .matrix-cell span { font-size: 11px; opacity: .8; }
+
+  .cmd-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .cmd-pill { font-size: 11px; padding: 3px 9px; border-radius: 6px; }
+  .cmd-recall { background: #eff6ff; color: #1d4ed8; }
+  .cmd-apply  { background: #f0fdf4; color: #15803d; }
+  .cmd-analyse{ background: #fffbeb; color: #b45309; }
+  .cmd-eval   { background: #fef2f2; color: #b91c1c; }
+  .cmd-legend { display: flex; gap: 12px; font-size: 10px; color: #9ca3af; margin-bottom: 20px; flex-wrap: wrap; }
+  .cmd-legend span { display: flex; align-items: center; gap: 4px; }
+  .cmd-swatch { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  .deck-order { display: flex; flex-wrap: wrap; gap: 5px; }
+  .deck-pill { padding: 4px 10px; border-radius: 6px; font-size: 11px; }
+  .deck-done { background: #f0fdf4; color: #15803d; }
+  .deck-todo { border: .5px solid #e5e7eb; color: #6b7280; }
+
+  /* Flag */
+  .flag { font-size: 11px; padding: 4px 10px; border-radius: 6px; display: inline-block; margin: 3px 3px 0 0; }
+  .flag-red { background: #fef2f2; color: #b91c1c; }
+  .flag-amber { background: #fffbeb; color: #b45309; }
+
+  @media (max-width: 520px) {
+    .stat-grid { grid-template-columns: repeat(2,1fr); }
+    .topic-grid { grid-template-columns: repeat(2,1fr); }
+    .fc-grid, .res-grid, .matrix-grid { grid-template-columns: 1fr; }
+    .phase-bar div { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="eyebrow">CFA Level 1 · Feb 19 2027</div>
+  <h1>Study plan summary</h1>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-val">Feb 19</div><div class="stat-lbl">Exam date</div></div>
+    <div class="stat-card"><div class="stat-val">Jul 19</div><div class="stat-lbl">Formal start</div></div>
+    <div class="stat-card"><div class="stat-val">26</div><div class="stat-lbl">Study weeks</div></div>
+    <div class="stat-card"><div class="stat-val">~50h</div><div class="stat-lbl">Pre-start infra</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('timeline', this)">Timeline</button>
+    <button class="tab" onclick="showTab('topics', this)">Topic sequence</button>
+    <button class="tab" onclick="showTab('arch', this)">Architecture</button>
+    <button class="tab" onclick="showTab('pace', this)">Pace governor</button>
+    <button class="tab" onclick="showTab('flash', this)">Flashcard system</button>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="panel active" id="panel-timeline">
+    <div class="section-label">Macro phase arc — Jul 19 2026 to Feb 19 2027</div>
+    <div class="phase-bar">
+      <div class="ph1">Phase 1 — Coverage (Wks 1–18)</div>
+      <div class="ph2">Rev (19–21)</div>
+      <div class="ph3">Drill (22–24)</div>
+      <div class="ph4">Mock (25–26)</div>
+    </div>
+    <div class="phase-dates">
+      <span>Jul 19</span><span>Nov</span><span>Jan 23 cutoff</span><span>Feb 9</span><span>Feb 19</span>
+    </div>
+
+    <div class="section-label">Topic coverage sequence within Phase 1</div>
+    <div style="margin-bottom:24px">
+      <span class="topic-pill tag-blue">① Quant <span style="opacity:.65">Wks 1–5</span></span>
+      <span class="topic-pill tag-red">② FSA <span style="opacity:.65">Wks 6–10</span></span>
+      <span class="topic-pill tag-blue">③ Economics <span style="opacity:.65">Wks 10–12</span></span>
+      <span class="topic-pill tag-amber">④ Fixed Income <span style="opacity:.65">Wks 12–13</span></span>
+      <span class="topic-pill tag-green">⑤ Deriv/Alt <span style="opacity:.65">Wk 14</span></span>
+      <span class="topic-pill tag-amber">⑥ Equities <span style="opacity:.65">Wks 15–17</span></span>
+      <span class="topic-pill tag-green">⑦ Portfolio Mgmt <span style="opacity:.65">Wks 17–18</span></span>
+      <span class="topic-pill tag-green">⑧ Corp Finance <span style="opacity:.65">Wk 18</span></span>
+      <span class="topic-pill tag-gray">⑨ Ethics <span style="opacity:.65">continuous</span></span>
+    </div>
+
+    <div class="section-label">Known high-load weeks</div>
+    <div style="margin-bottom:24px">
+      <span class="flag flag-red">⚠ Wk 16 — FSA inventories / deferred taxes (~79 EOCQs, relaxed tier)</span>
+      <span class="flag flag-amber">⚠ Wk 21 — Portfolio Risk &amp; Return (~105 EOCQs, pre-planned very quick)</span>
+    </div>
+
+    <div class="section-label">Grand totals (Ethics corrected)</div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-val">3,148</div><div class="stat-lbl">Pages</div></div>
+      <div class="stat-card"><div class="stat-val">340</div><div class="stat-lbl">Learning objectives</div></div>
+      <div class="stat-card"><div class="stat-val">949</div><div class="stat-lbl">EOCQs</div></div>
+      <div class="stat-card"><div class="stat-val">1.05</div><div class="stat-lbl">Avg difficulty</div></div>
+    </div>
+  </div>
+
+  <!-- TOPICS -->
+  <div class="panel" id="panel-topics">
+    <div class="section-label">Nine-topic sequence — click for sequencing rationale</div>
+    <div class="topic-grid">
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">01</div>
+        <div class="topic-name">Quantitative Methods</div>
+        <span class="tag tag-blue">foundational</span>
+        <div class="topic-why">Math toolkit first — T-tests, regression, time series underpin everything downstream.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">02</div>
+        <div class="topic-name">Financial Statement Analysis</div>
+        <span class="tag tag-red">primary weak spot</span>
+        <div class="topic-why">Top exam weight, identified weakness. Front-loaded for maximum repetition time. CFAI read carefully here, not skim.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">03</div>
+        <div class="topic-name">Economics</div>
+        <span class="tag tag-blue">foundational</span>
+        <div class="topic-why">Moved earlier than MM default — macro scaffolding prerequisite before FSA debt, FI yields, and Equity valuation without a finance background.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">04</div>
+        <div class="topic-name">Fixed Income</div>
+        <span class="tag tag-amber">high weight</span>
+        <div class="topic-why">Benefits from Economics sequencing. Yield curves, duration, convexity.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">05</div>
+        <div class="topic-name">Derivatives &amp; Alternatives</div>
+        <span class="tag tag-green">mid weight</span>
+        <div class="topic-why">Placed after FI for pricing logic continuity. Shorter block.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">06</div>
+        <div class="topic-name">Equity Investments</div>
+        <span class="tag tag-amber">high weight</span>
+        <div class="topic-why">Dense Equity block feeds into Wk 21 compression risk.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">07</div>
+        <div class="topic-name">Portfolio Management</div>
+        <span class="tag tag-green">lighter</span>
+        <div class="topic-why">Wk 21 flagged: Portfolio Risk &amp; Return has ~105 EOCQs, pre-planned very quick tier.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">08</div>
+        <div class="topic-name">Corporate Finance</div>
+        <span class="tag tag-green">lighter</span>
+        <div class="topic-why">Shorter block, placed late. Conceptually accessible.</div>
+      </div>
+      <div class="topic-card" onclick="toggleTopic(this)">
+        <div class="topic-num">09</div>
+        <div class="topic-name">Ethics</div>
+        <span class="tag tag-gray">continuous</span>
+        <div class="topic-why">Last for recency advantage. Runs continuously throughout. Reps over reading.</div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:#9ca3af;line-height:1.6;margin-top:4px">Economics placed ahead of MM's default order — macro scaffolding required before FSA, FI, and Equity without a prior finance background. Ethics last for recency effect. FSA flagged as primary weak spot and front-loaded.</p>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="panel" id="panel-arch">
+    <div class="section-label">Five-layer hierarchical system</div>
+
+    <div class="arch-layer">
+      <div class="layer-header" onclick="toggleLayer(this)">
+        <span class="layer-num" style="background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd">1</span>
+        <span class="layer-title">Macro phase arc</span>
+        <span class="layer-chevron">+</span>
+      </div>
+      <div class="layer-body">Coverage (Wks 1–18) → Revision cutoff Jan 23 → Revision + gap closure (Wks 19–21) → FSA/weak-spot drilling (22–24) → CFAI mocks + final review (25–26). Ethics runs continuously across all phases.</div>
+    </div>
+
+    <div class="arch-layer">
+      <div class="layer-header" onclick="toggleLayer(this)">
+        <span class="layer-num" style="background:#f0fdfa;color:#0d9488;border:1px solid #5eead4">2</span>
+        <span class="layer-title">Topic sequence</span>
+        <span class="layer-chevron">+</span>
+      </div>
+      <div class="layer-body">Quant → FSA → Economics → FI → Derivatives/Alternatives → Equities → Portfolio Mgmt → Corp Finance → Ethics. Foundational-first logic. Economics moved up for macro scaffolding. FSA front-loaded as primary weak spot.</div>
+    </div>
+
+    <div class="arch-layer">
+      <div class="layer-header" onclick="toggleLayer(this)">
+        <span class="layer-num" style="background:#fff1f2;color:#e11d48;border:1px solid #fda4af">3</span>
+        <span class="layer-title">Per-reading three-phase cycle</span>
+        <span class="layer-chevron">+</span>
+      </div>
+      <div class="layer-body">① MM video consumption (primary) → ② IFT Notes + selective flashcard drafting + CFAI edge-case validation → ③ MM QBank questions + flashcard reorientation. Each reading completes all three phases before moving on.</div>
+    </div>
+
+    <div class="arch-layer">
+      <div class="layer-header" onclick="toggleLayer(this)">
+        <span class="layer-num" style="background:#fffbeb;color:#d97706;border:1px solid #fcd34d">4</span>
+        <span class="layer-title">LOS-level workflow</span>
+        <span class="layer-chevron">+</span>
+      </div>
+      <div class="layer-body">① Interpret LOS as plain-English question using command word. ② Consume material. ③ Verify by answering; correct interpretation if wrong; rate green / amber / red. Three steps only.</div>
+    </div>
+
+    <div class="arch-layer" style="margin-bottom:24px">
+      <div class="layer-header" onclick="toggleLayer(this)">
+        <span class="layer-num" style="background:#f5f3ff;color:#7c3aed;border:1px solid #c4b5fd">5</span>
+        <span class="layer-title">Pace governor</span>
+        <span class="layer-chevron">+</span>
+      </div>
+      <div class="layer-body">MM difficulty weightings averaged across each week's readings → slot into 5-tier effort ladder (10/12/14/18/24h). 28h demoted to last resort. Finishing early banks buffer; Wk 16 holds first claim. Self-adjusting, not rigid.</div>
+    </div>
+
+    <div class="section-label">Per-reading three-phase cycle</div>
+    <div class="cycle-row">
+      <div class="cycle-step"><strong>① MM video</strong><span>Primary conceptual intake</span></div>
+      <span class="arrow">→</span>
+      <div class="cycle-step"><strong>② IFT Notes + flashcards + CFAI skim</strong><span>Gap filling + edge cases</span></div>
+      <span class="arrow">→</span>
+      <div class="cycle-step"><strong>③ MM QBank + flashcard reorientation</strong><span>Drilling + weakness tagging</span></div>
+    </div>
+
+    <div class="section-label">LOS-level micro-workflow</div>
+    <div class="cycle-row" style="margin-bottom:24px">
+      <div class="cycle-step"><strong>Interpret</strong><span>command word → question</span></div>
+      <span class="arrow">→</span>
+      <div class="cycle-step"><strong>Consume</strong><span>material</span></div>
+      <span class="arrow">→</span>
+      <div class="cycle-step"><strong>Verify</strong><span>answer + rate 🟢🟡🔴</span></div>
+    </div>
+
+    <div class="section-label">Resource stack</div>
+    <div class="res-grid">
+      <div class="res-card"><strong>Mark Meldrum (primary)</strong><span>Videos · QBank · mocks · formula sheet · app</span></div>
+      <div class="res-card"><strong>IFT Notes</strong><span>Replaces MM PDFs as written reference</span></div>
+      <div class="res-card"><strong>CFAI Learning Ecosystem</strong><span>Edge-case skim; careful read for FSA</span></div>
+      <div class="res-card"><strong>CFAI official mocks</strong><span class="danger">Reserved exclusively for Phase 4</span></div>
+      <div class="res-card"><strong>Anki</strong><span>Flashcard management + spaced repetition</span></div>
+      <div class="res-card dropped"><strong>Kaplan Schweser</strong><span>Dropped</span></div>
+    </div>
+  </div>
+
+  <!-- PACE -->
+  <div class="panel" id="panel-pace">
+    <div class="section-label">Pace governor — MM difficulty weightings drive tier selection</div>
+    <table class="pace-table">
+      <thead><tr><th>Tier</th><th>Hours/week</th><th>Relative load</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tier-badge" style="background:#f0fdf4;color:#15803d">Very relaxed</span></td>
+          <td style="font-weight:500">10h</td>
+          <td><span class="tier-bar-wrap" style="width:42px;background:#15803d22;border-radius:4px;height:8px;display:inline-block"></span></td>
+          <td style="color:#9ca3af;font-size:11px">Floor — light concept weeks</td>
+        </tr>
+        <tr>
+          <td><span class="tier-badge" style="background:#eff6ff;color:#1d4ed8">Relaxed</span></td>
+          <td style="font-weight:500">12h</td>
+          <td><span class="tier-bar-wrap" style="width:52px;background:#1d4ed822;border-radius:4px;height:8px;display:inline-block"></span></td>
+          <td style="color:#9ca3af;font-size:11px">Default light week</td>
+        </tr>
+        <tr>
+          <td><span class="tier-badge" style="background:#f3f4f6;color:#374151;border:.5px solid #e5e7eb">Average</span></td>
+          <td style="font-weight:500">14h</td>
+          <td><span class="tier-bar-wrap" style="width:62px;background:#37415122;border-radius:4px;height:8px;display:inline-block"></span></td>
+          <td style="color:#9ca3af;font-size:11px">Baseline expectation</td>
+        </tr>
+        <tr>
+          <td><span class="tier-badge" style="background:#fffbeb;color:#b45309">Quick</span></td>
+          <td style="font-weight:500">18h</td>
+          <td><span class="tier-bar-wrap" style="width:80px;background:#b4530922;border-radius:4px;height:8px;display:inline-block"></span></td>
+          <td style="color:#9ca3af;font-size:11px">Dense weeks; FSA, FI</td>
+        </tr>
+        <tr>
+          <td><span class="tier-badge" style="background:#fef2f2;color:#b91c1c">Very quick</span></td>
+          <td style="font-weight:500">24h</td>
+          <td><span class="tier-bar-wrap" style="width:110px;background:#b91c1c22;border-radius:4px;height:8px;display:inline-block"></span></td>
+          <td style="color:#9ca3af;font-size:11px">Functional ceiling. Wk 21 pre-planned</td>
+        </tr>
+        <tr style="opacity:.5">
+          <td><span class="tier-badge" style="background:#fef2f2;color:#b91c1c;border:1px dashed #f8717180">Last resort</span></td>
+          <td style="font-weight:500">28h</td>
+          <td><span class="tier-bar-wrap" style="width:130px;background:#b91c1c10;border-radius:4px;height:8px;display:inline-block;border:1px dashed #f8717160"></span></td>
+          <td style="color:#9ca3af;font-size:11px">Demoted from ceiling — emergency only</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-label">Weekly time slots — 28h max available</div>
+    <div class="days-grid">
+      <div class="day-card" style="background:#eff6ff;color:#1d4ed8"><div class="day-name">Mon</div><div>2h AM</div><div>3h eve</div></div>
+      <div class="day-card" style="background:#f9fafb;color:#6b7280;border:.5px solid #e5e7eb"><div class="day-name">Tue</div><div>2h AM</div></div>
+      <div class="day-card" style="background:#eff6ff;color:#1d4ed8"><div class="day-name">Wed</div><div>2h AM</div><div>3h eve</div></div>
+      <div class="day-card" style="background:#f9fafb;color:#6b7280;border:.5px solid #e5e7eb"><div class="day-name">Thu</div><div>2h AM</div></div>
+      <div class="day-card" style="background:#fffbeb;color:#b45309"><div class="day-name">Fri</div><div>6h</div></div>
+      <div class="day-card" style="background:#fffbeb;color:#b45309"><div class="day-name">Sat</div><div>6h</div></div>
+      <div class="day-card" style="background:transparent;color:#9ca3af;border:.5px dashed #e5e7eb"><div class="day-name">Sun</div><div style="opacity:.6">buffer</div></div>
+    </div>
+    <p style="font-size:11px;color:#9ca3af;line-height:1.6">Tier is set by averaging MM difficulty weightings across the week's readings. Finishing ahead creates banked buffer — absorbed into known heavy weeks (Wk 16 first claim) without formal tier override.</p>
+  </div>
+
+  <!-- FLASHCARD -->
+  <div class="panel" id="panel-flash">
+    <div class="section-label">Two-tier flashcard system</div>
+    <div class="fc-grid">
+      <div class="fc-card">
+        <h4>Tier 1 — LOS-level cards</h4>
+        <p>One card per LOS. Tests comprehension and alignment with the LOS question. Used to confirm the LOS was understood, not to memorise it.</p>
+      </div>
+      <div class="fc-card">
+        <h4>Tier 2 — Concept-level cards</h4>
+        <p>Selective. Only created for concepts that weren't intuitive or were missed on EOCQs. Decomposed from LOS using command words. Not exhaustive.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Card tagging schema</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px">
+      <span style="padding:4px 10px;border-radius:6px;border:.5px solid #e5e7eb;font-size:11px;color:#6b7280">Topic</span>
+      <span style="padding:4px 10px;border-radius:6px;border:.5px solid #e5e7eb;font-size:11px;color:#6b7280">Reading</span>
+      <span style="padding:4px 10px;border-radius:6px;border:.5px solid #e5e7eb;font-size:11px;color:#6b7280">Weakness level 🟢🟡🔴</span>
+      <span style="padding:4px 10px;border-radius:6px;border:.5px solid #e5e7eb;font-size:11px;color:#6b7280">CFA topic weightage</span>
+    </div>
+
+    <div class="section-label">Spaced repetition cadence</div>
+    <div class="sr-cadence">
+      <div class="sr-step" style="background:#fef2f2"><strong style="color:#b91c1c">Red cards</strong><span>Review at 1 week</span></div>
+      <span class="arrow">→</span>
+      <div class="sr-step"><strong>All cards</strong><span>Review at 2 weeks</span></div>
+      <span class="arrow">→</span>
+      <div class="sr-step"><strong>Full topic review + test</strong><span>At module completion</span></div>
+    </div>
+
+    <div class="section-label">Review phase priority matrix</div>
+    <div class="matrix-grid">
+      <div class="matrix-cell" style="background:#fef2f2"><strong style="color:#b91c1c">High weight + high weakness</strong><span style="color:#b91c1c">Maximum time</span></div>
+      <div class="matrix-cell" style="background:#fffbeb"><strong style="color:#b45309">High weight + low weakness</strong><span style="color:#b45309">Meaningful time — don't neglect</span></div>
+      <div class="matrix-cell" style="background:#eff6ff"><strong style="color:#1d4ed8">Low weight + high weakness</strong><span style="color:#1d4ed8">Time-boxed</span></div>
+      <div class="matrix-cell" style="background:#f9fafb;border:.5px solid #e5e7eb"><strong style="color:#374151">Low weight + low weakness</strong><span style="color:#6b7280">Quick flashcard pass only</span></div>
+    </div>
+
+    <div class="section-label">17 command words — cognitive tiers</div>
+    <div class="cmd-wrap">
+      <span class="cmd-pill cmd-recall">Define</span>
+      <span class="cmd-pill cmd-recall">Describe</span>
+      <span class="cmd-pill cmd-recall">Identify</span>
+      <span class="cmd-pill cmd-recall">List</span>
+      <span class="cmd-pill cmd-recall">Name</span>
+      <span class="cmd-pill cmd-apply">Calculate</span>
+      <span class="cmd-pill cmd-apply">Demonstrate</span>
+      <span class="cmd-pill cmd-apply">Construct</span>
+      <span class="cmd-pill cmd-apply">Apply</span>
+      <span class="cmd-pill cmd-analyse">Explain</span>
+      <span class="cmd-pill cmd-analyse">Interpret</span>
+      <span class="cmd-pill cmd-analyse">Compare</span>
+      <span class="cmd-pill cmd-analyse">Contrast</span>
+      <span class="cmd-pill cmd-analyse">Distinguish</span>
+      <span class="cmd-pill cmd-eval">Evaluate</span>
+      <span class="cmd-pill cmd-eval">Justify</span>
+      <span class="cmd-pill cmd-eval">Recommend</span>
+    </div>
+    <div class="cmd-legend">
+      <span><span class="cmd-swatch" style="background:#eff6ff;border:1px solid #93c5fd"></span>Recall</span>
+      <span><span class="cmd-swatch" style="background:#f0fdf4;border:1px solid #86efac"></span>Application</span>
+      <span><span class="cmd-swatch" style="background:#fffbeb;border:1px solid #fcd34d"></span>Analysis</span>
+      <span><span class="cmd-swatch" style="background:#fef2f2;border:1px solid #fca5a5"></span>Evaluation</span>
+    </div>
+
+    <div class="section-label">Flashcard deck build order</div>
+    <div class="deck-order">
+      <span class="deck-pill deck-done">✓ Quant (complete)</span>
+      <span class="deck-pill deck-todo">FSA</span>
+      <span class="deck-pill deck-todo">Economics</span>
+      <span class="deck-pill deck-todo">Fixed Income</span>
+      <span class="deck-pill deck-todo">Equity</span>
+      <span class="deck-pill deck-todo">Deriv/Alt</span>
+      <span class="deck-pill deck-todo">Corp Finance</span>
+      <span class="deck-pill deck-todo">Portfolio Mgmt</span>
+      <span class="deck-pill deck-todo">Ethics</span>
+    </div>
+  </div>
+
+</div>
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+  function toggleTopic(card) {
+    card.classList.toggle('open');
+  }
+  function toggleLayer(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.layer-chevron');
+    const isOpen = body.classList.toggle('open');
+    header.classList.toggle('open', isOpen);
+    chevron.textContent = isOpen ? '−' : '+';
+  }
+</script>
+</body>
+</html>
